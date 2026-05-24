@@ -1,0 +1,101 @@
+@model IEnumerable<WindowsProgramming.Models.Instructor>
+
+@{
+    ViewData["Title"] = "المدرسون";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-chalkboard-user"></i> قائمة المدرسين
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="get" class="search-box">
+            <div class="input-group">
+                <input type="text" name="searchString" class="form-control" placeholder="ابحث عن مدرس بالاسم..." 
+                       value="@ViewBag.searchString">
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="/Instructor/Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> إضافة مدرس جديد
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>الاسم</th>
+                            <th>الراتب</th>
+                            <th>العنوان</th>
+                            <th>القسم</th>
+                            <th>المقرر</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var instructor in Model)
+                        {
+                            <tr>
+                                <td>@instructor.Id</td>
+                                <td>
+                                    <strong>@instructor.Name</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">@instructor.Salary.ToString("C")</span>
+                                </td>
+                                <td>@instructor.Address</td>
+                                <td>
+                                    @if (instructor.Department != null)
+                                    {
+                                        <span class="badge bg-secondary">@instructor.Department.Name</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (instructor.Course != null)
+                                    {
+                                        <span class="badge bg-warning">@instructor.Course.Name</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="/Instructor/Details/@instructor.Id" class="btn btn-sm btn-info" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/Instructor/Edit/@instructor.Id" class="btn btn-sm btn-warning" title="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="/Instructor/Delete/@instructor.Id" class="btn btn-sm btn-danger" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <i class="fas fa-info-circle"></i> لا توجد مدرسون حالياً
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,58 @@
+@model WindowsProgramming.Models.Course
+
+@{
+    ViewData["Title"] = "إضافة مقرر جديد";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="fas fa-plus-circle"></i> إضافة مقرر جديد</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="/Course/Create">
+                    <div class="mb-3">
+                        <label for="Name" class="form-label">اسم المقرر</label>
+                        <input type="text" class="form-control" id="Name" name="Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Degree" class="form-label">الدرجة</label>
+                        <input type="number" class="form-control" id="Degree" name="Degree" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="MinDegree" class="form-label">الحد الأدنى</label>
+                        <input type="number" class="form-control" id="MinDegree" name="MinDegree" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Hours" class="form-label">الساعات</label>
+                        <input type="number" class="form-control" id="Hours" name="Hours" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="DepartmentId" class="form-label">القسم</label>
+                        <select class="form-select" id="DepartmentId" name="DepartmentId" required>
+                            <option value="">-- اختر --</option>
+                            @foreach (var dept in ViewBag.Departments)
+                            {
+                                <option value="@dept.Id">@dept.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> حفظ</button>
+                        <a href="/Course" class="btn btn-secondary"><i class="fas fa-arrow-right"></i> إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

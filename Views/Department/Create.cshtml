@@ -1,0 +1,45 @@
+@model WindowsProgramming.Models.Department
+
+@{
+    ViewData["Title"] = "إضافة قسم جديد";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-plus-circle"></i> إضافة قسم جديد
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="/Department/Create">
+                    <div class="mb-3">
+                        <label for="Name" class="form-label">اسم القسم</label>
+                        <input type="text" class="form-control" id="Name" name="Name" required 
+                               placeholder="أدخل اسم القسم">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Manager" class="form-label">المدير</label>
+                        <input type="text" class="form-control" id="Manager" name="Manager" required 
+                               placeholder="أدخل اسم مدير القسم">
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> حفظ
+                        </button>
+                        <a href="/Department" class="btn btn-secondary">
+                            <i class="fas fa-arrow-right"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

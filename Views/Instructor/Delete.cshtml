@@ -1,0 +1,67 @@
+@model WindowsProgramming.Models.Instructor
+
+@{
+    ViewData["Title"] = "حذف المدرس";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-trash"></i> حذف المدرس
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-danger">
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>تحذير!</strong>
+                    هل أنت متأكد من رغبتك في حذف هذا المدرس؟ لا يمكن التراجع عن هذا الإجراء.
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">الاسم</h5>
+                    <p class="fs-5">@Model.Name</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">الراتب</h5>
+                    <p class="fs-5">
+                        <span class="badge bg-info">@Model.Salary.ToString("C")</span>
+                    </p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">العنوان</h5>
+                    <p class="fs-5">@Model.Address</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">القسم</h5>
+                    <p class="fs-5">
+                        @if (Model.Department != null)
+                        {
+                            <span class="badge bg-secondary">@Model.Department.Name</span>
+                        }
+                    </p>
+                </div>
+
+                <hr>
+
+                <form method="post" action="/Instructor/Delete/@Model.Id">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-check"></i> تأكيد الحذف
+                        </button>
+                        <a href="/Instructor" class="btn btn-secondary">
+                            <i class="fas fa-arrow-right"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

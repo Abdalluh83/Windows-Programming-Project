@@ -1,0 +1,69 @@
+@model IEnumerable<WindowsProgramming.Models.Trainee>
+
+@{
+    ViewData["Title"] = "الطلاب";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="fas fa-users"></i> قائمة الطلاب</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12 text-end">
+        <a href="/Trainee/Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> إضافة طالب جديد
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>الاسم</th>
+                            <th>العنوان</th>
+                            <th>المستوى</th>
+                            <th>القسم</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var trainee in Model)
+                        {
+                            <tr>
+                                <td>@trainee.Id</td>
+                                <td><strong>@trainee.Name</strong></td>
+                                <td>@trainee.Address</td>
+                                <td><span class="badge bg-info">@trainee.Grade</span></td>
+                                <td>@trainee.Department?.Name</td>
+                                <td>
+                                    <a href="/Trainee/Details/@trainee.Id" class="btn btn-sm btn-info" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/Trainee/Edit/@trainee.Id" class="btn btn-sm btn-warning" title="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="/Trainee/Delete/@trainee.Id" class="btn btn-sm btn-danger" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">لا توجد طلاب حالياً</div>
+        }
+    </div>
+</div>

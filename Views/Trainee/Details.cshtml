@@ -1,0 +1,37 @@
+@model WindowsProgramming.Models.Trainee
+
+@{
+    ViewData["Title"] = "تفاصيل الطالب";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="fas fa-user-graduate"></i> تفاصيل الطالب</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6"><h5 class="text-muted">الاسم</h5><p>@Model.Name</p></div>
+                    <div class="col-md-6"><h5 class="text-muted">المستوى</h5><p><span class="badge bg-info">@Model.Grade</span></p></div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6"><h5 class="text-muted">العنوان</h5><p>@Model.Address</p></div>
+                    <div class="col-md-6"><h5 class="text-muted">القسم</h5><p>@Model.Department?.Name</p></div>
+                </div>
+
+                <hr>
+                <div class="btn-group">
+                    <a href="/Trainee/Edit/@Model.Id" class="btn btn-warning"><i class="fas fa-edit"></i> تعديل</a>
+                    <a href="/Trainee/Delete/@Model.Id" class="btn btn-danger"><i class="fas fa-trash"></i> حذف</a>
+                    <a href="/Trainee" class="btn btn-secondary"><i class="fas fa-arrow-right"></i> العودة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

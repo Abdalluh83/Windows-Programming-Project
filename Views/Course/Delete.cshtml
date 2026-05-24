@@ -1,0 +1,48 @@
+@model WindowsProgramming.Models.Course
+
+@{
+    ViewData["Title"] = "حذف المقرر";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="fas fa-trash"></i> حذف المقرر</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> هل أنت متأكد من حذف هذا المقرر؟
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">اسم المقرر</h5>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">الدرجة</h5>
+                    <p><span class="badge bg-success">@Model.Degree</span></p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">الساعات</h5>
+                    <p>@Model.Hours</p>
+                </div>
+
+                <hr>
+
+                <form method="post" action="/Course/Delete/@Model.Id">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-check"></i> تأكيد الحذف</button>
+                        <a href="/Course" class="btn btn-secondary"><i class="fas fa-arrow-right"></i> إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

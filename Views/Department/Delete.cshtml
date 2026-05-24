@@ -1,0 +1,50 @@
+@model WindowsProgramming.Models.Department
+
+@{
+    ViewData["Title"] = "حذف القسم";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-trash"></i> حذف القسم
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>تحذير!</strong>
+                    هل أنت متأكد من رغبتك في حذف هذا القسم؟
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">اسم القسم</h5>
+                    <p class="fs-5">@Model.Name</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">المدير</h5>
+                    <p class="fs-5">@Model.Manager</p>
+                </div>
+
+                <hr>
+
+                <form method="post" action="/Department/Delete/@Model.Id">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-check"></i> تأكيد الحذف
+                        </button>
+                        <a href="/Department" class="btn btn-secondary">
+                            <i class="fas fa-arrow-right"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

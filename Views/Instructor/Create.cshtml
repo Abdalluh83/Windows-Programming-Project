@@ -1,0 +1,96 @@
+@model WindowsProgramming.Models.Instructor
+
+@{
+    ViewData["Title"] = "إضافة مدرس جديد";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-plus-circle"></i> إضافة مدرس جديد
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="/Instructor/Create">
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            <strong>خطأ!</strong> يرجى التحقق من البيانات المدخلة
+                            <ul>
+                                @foreach (var item in ViewData.ModelState.Values)
+                                {
+                                    @foreach (var error in item.Errors)
+                                    {
+                                        <li>@error.ErrorMessage</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label for="Name" class="form-label">الاسم</label>
+                        <input type="text" class="form-control" id="Name" name="Name" required 
+                               placeholder="أدخل اسم المدرس">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Image" class="form-label">الصورة (رابط)</label>
+                        <input type="url" class="form-control" id="Image" name="Image" 
+                               placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Salary" class="form-label">الراتب</label>
+                        <input type="number" class="form-control" id="Salary" name="Salary" step="0.01" required 
+                               placeholder="0.00">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Address" class="form-label">العنوان</label>
+                        <input type="text" class="form-control" id="Address" name="Address" required 
+                               placeholder="أدخل العنوان">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="DepartmentId" class="form-label">القسم</label>
+                        <select class="form-select" id="DepartmentId" name="DepartmentId" required>
+                            <option value="">-- اختر القسم --</option>
+                            @foreach (var dept in ViewBag.Departments)
+                            {
+                                <option value="@dept.Id">@dept.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="CourseId" class="form-label">المقرر</label>
+                        <select class="form-select" id="CourseId" name="CourseId" required>
+                            <option value="">-- اختر المقرر --</option>
+                            @foreach (var course in ViewBag.Courses)
+                            {
+                                <option value="@course.Id">@course.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> حفظ
+                        </button>
+                        <a href="/Instructor" class="btn btn-secondary">
+                            <i class="fas fa-arrow-right"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

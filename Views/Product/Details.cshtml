@@ -1,0 +1,64 @@
+@model WindowsProgramming.Models.Product
+
+@{
+    ViewData["Title"] = "تفاصيل المنتج";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>
+            <i class="fas fa-box"></i> تفاصيل المنتج
+        </h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">اسم المنتج</h5>
+                        <p class="fs-5">@Model.Name</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">السعر</h5>
+                        <p class="fs-5">
+                            <span class="badge bg-success">@Model.Price.ToString("C")</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">الكمية</h5>
+                        <p class="fs-5">
+                            <span class="badge bg-info">@Model.Quantity وحدة</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h5 class="text-muted">الوصف</h5>
+                        <p class="fs-5">@Model.Description</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>ملاحظة:</strong> هذا الجزء يمثل Assignment 1 - تفاصيل المنتج
+                </div>
+
+                <div class="btn-group">
+                    <a href="/Product" class="btn btn-secondary">
+                        <i class="fas fa-arrow-right"></i> العودة لقائمة المنتجات
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

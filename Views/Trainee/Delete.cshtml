@@ -1,0 +1,43 @@
+@model WindowsProgramming.Models.Trainee
+
+@{
+    ViewData["Title"] = "حذف الطالب";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="fas fa-trash"></i> حذف الطالب</h1>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> هل أنت متأكد من حذف هذا الطالب؟
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">الاسم</h5>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="mb-3">
+                    <h5 class="text-muted">المستوى</h5>
+                    <p><span class="badge bg-info">@Model.Grade</span></p>
+                </div>
+
+                <hr>
+
+                <form method="post" action="/Trainee/Delete/@Model.Id">
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-check"></i> تأكيد الحذف</button>
+                        <a href="/Trainee" class="btn btn-secondary"><i class="fas fa-arrow-right"></i> إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
