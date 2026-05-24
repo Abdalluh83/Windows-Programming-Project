@@ -14,115 +14,84 @@ namespace WindowsProgramming.Controllers
             _context = context;
         }
 
-        // Index - عرض جميع الطلاب
         public async Task<IActionResult> Index()
         {
             return View(await _context.Trainees.Include(t => t.Department).ToListAsync());
         }
 
-        // Details - تفاصيل طالب واحد
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-                return NotFound();
-
-            var trainee = await _context.Trainees
-                .Include(t => t.Department)
-                .FirstOrDefaultAsync(t => t.Id == id);
-
-            if (trainee == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
+            var trainee = await _context.Trainees.Include(t => t.Department).FirstOrDefaultAsync(t => t.Id == id);
+            if (trainee == null) return NotFound();
             return View(trainee);
         }
 
-        // Create GET
         public IActionResult Create()
         {
             ViewBag.Departments = _context.Departments.ToList();
             return View();
         }
 
-        // Create POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Image,Address,Grade,DepartmentId")] Trainee trainee)
+        public async Task<IActionResult> Create(string Name, string Image, string Address, int Grade, int DepartmentId)
         {
-            if (ModelState.IsValid)
+            var trainee = new Trainee
             {
-                _context.Add(trainee);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-
-            ViewBag.Departments = _context.Departments.ToList();
-            return View(trainee);
+                Name = Name,
+                Image = Image ?? "default.jpg",
+                Address = Address,
+                Grade = Grade,
+                DepartmentId = DepartmentId
+            };
+            _context.Add(trainee);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-        // Edit GET
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
             var trainee = await _context.Trainees.FindAsync(id);
-            if (trainee == null)
-                return NotFound();
-
+            if (trainee == null) return NotFound();
             ViewBag.Departments = _context.Departments.ToList();
             return View(trainee);
         }
 
-        // Edit POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Image,Address,Grade,DepartmentId")] Trainee trainee)
+        public async Task<IActionResult> Edit(int id, string Name, string Image, string Address, int Grade, int DepartmentId)
         {
-            if (id != trainee.Id)
-                return NotFound();
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(trainee);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    throw;
-                }
-                return RedirectToAction(nameof(Index));
-            }
-
-            ViewBag.Departments = _context.Departments.ToList();
-            return View(trainee);
+            var trainee = await _context.Trainees.FindAsync(id);
+            if (trainee == null) return NotFound();
+            trainee.Name = Name;
+            trainee.Image = Image ?? trainee.Image;
+            trainee.Address = Address;
+            trainee.Grade = Grade;
+            trainee.DepartmentId = DepartmentId;
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-        // Delete GET
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-                return NotFound();
-
-            var trainee = await _context.Trainees
-                .Include(t => t.Department)
-                .FirstOrDefaultAsync(t => t.Id == id);
-
-            if (trainee == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
+            var trainee = await _context.Trainees.Include(t => t.Department).FirstOrDefaultAsync(t => t.Id == id);
+            if (trainee == null) return NotFound();
             return View(trainee);
         }
 
-        // Delete POST
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var trainee = await _context.Trainees.FindAsync(id);
-            _context.Trainees.Remove(trainee);
-            await _context.SaveChangesAsync();
+            if (trainee != null)
+            {
+                _context.Trainees.Remove(trainee);
+                await _context.SaveChangesAsync();
+            }
             return RedirectToAction(nameof(Index));
         }
     }

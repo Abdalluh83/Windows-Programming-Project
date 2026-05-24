@@ -14,107 +14,72 @@ namespace WindowsProgramming.Controllers
             _context = context;
         }
 
-        // Index - عرض جميع الأقسام
         public async Task<IActionResult> Index()
         {
             return View(await _context.Departments.ToListAsync());
         }
 
-        // Details - تفاصيل قسم واحد
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-                return NotFound();
-
-            var department = await _context.Departments
-                .FirstOrDefaultAsync(d => d.Id == id);
-
-            if (department == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
+            var department = await _context.Departments.FirstOrDefaultAsync(d => d.Id == id);
+            if (department == null) return NotFound();
             return View(department);
         }
 
-        // Create GET
         public IActionResult Create()
         {
             return View();
         }
 
-        // Create POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Manager")] Department department)
+        public async Task<IActionResult> Create(string Name, string Manager)
         {
-            if (ModelState.IsValid)
-            {
-                _context.Add(department);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(department);
+            var department = new Department { Name = Name, Manager = Manager };
+            _context.Add(department);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-        // Edit GET
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
             var department = await _context.Departments.FindAsync(id);
-            if (department == null)
-                return NotFound();
-
+            if (department == null) return NotFound();
             return View(department);
         }
 
-        // Edit POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Manager")] Department department)
+        public async Task<IActionResult> Edit(int id, string Name, string Manager)
         {
-            if (id != department.Id)
-                return NotFound();
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(department);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    throw;
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(department);
+            var department = await _context.Departments.FindAsync(id);
+            if (department == null) return NotFound();
+            department.Name = Name;
+            department.Manager = Manager;
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-        // Delete GET
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-                return NotFound();
-
-            var department = await _context.Departments
-                .FirstOrDefaultAsync(d => d.Id == id);
-
-            if (department == null)
-                return NotFound();
-
+            if (id == null) return NotFound();
+            var department = await _context.Departments.FirstOrDefaultAsync(d => d.Id == id);
+            if (department == null) return NotFound();
             return View(department);
         }
 
-        // Delete POST
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var department = await _context.Departments.FindAsync(id);
-            _context.Departments.Remove(department);
-            await _context.SaveChangesAsync();
+            if (department != null)
+            {
+                _context.Departments.Remove(department);
+                await _context.SaveChangesAsync();
+            }
             return RedirectToAction(nameof(Index));
         }
     }
