@@ -1,3 +1,23 @@
+# Windows Programming Final Project (ASP.NET Core MVC)
+
+**A management web app built with ASP.NET Core MVC and SQL Server: departments, instructors, trainees and courses, with navigation, search and add/edit forms. Bootstrap 5 UI with Arabic (RTL) support.**
+
+Final project for the Windows Programming course, Borg El Arab Technological University. It combines four course assignments into one application.
+
+| | |
+|---|---|
+| Framework | ASP.NET Core MVC (.NET 6+) |
+| Language | C# |
+| Database | SQL Server with Entity Framework Core |
+| UI | Razor views, Bootstrap 5 |
+| Features | Navigation between tables, strongly typed views, search by name, add/edit forms for all tables |
+
+**How to run:** install the .NET SDK and SQL Server, run `Database_Setup.sql`, then `dotnet restore` and `dotnet run`. Full steps are below in Arabic.
+
+*(English summary above. The detailed Arabic documentation follows.)*
+
+---
+
 # 📚 Windows Programming Final Project
 ## جامعة برج العرب التكنولوجية - كلية تكنولوجيا الصناعة والطاقة
 
