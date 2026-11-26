@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.dll
+*.pdb
+
+# Secrets and local settings
+appsettings.Development.json
+secrets.json
+.env
+
+# Tools
+.idea/
+.vscode/
+.DS_Store
